@@ -1,5 +1,28 @@
 # VL-JEPA
 
+This is independent research inspired by the [VL-JEPA paper](https://arxiv.org/abs/2512.10942),
+not an official implementation. It explores vision-language retrieval and
+query-conditioned latent prediction through two distinct model families.
+
+```mermaid
+flowchart LR
+    I[Images] --> V[CLIP vision tower]
+    T[Text or query] --> L[CLIP text tower]
+    V --> R[CLIP retrieval adaptation]
+    L --> R
+    V --> P[Query-conditioned predictor]
+    L --> P
+    P --> E[Predicted target embedding]
+```
+
+| Component | Evidence or status |
+| --- | --- |
+| CLIP retrieval adaptation | Historical COCO val2017 results recorded below |
+| Query-conditioned predictor | Implemented; synthetic reference run recorded |
+| Historical ViT-L results | Conflicting checkpoint records; unresolved |
+| Benchmark-disjoint training protocol | Prepared; confirmation runs not launched |
+| Conditional predictor on COCO | No trained result in this repository |
+
 Two systems live in this repository.
 
 The original stack in `src/model.py` and `src/trainer.py` is a CLIP retrieval model. It fine-tunes OpenCLIP vision and text towers with SigLIP or InfoNCE, optional EMA, and WiSE-FT. Retrieval numbers for that stack use `src.eval_retrieval.compute_retrieval_metrics`: five captions per image, strict greater-than ranks. The training loop's own recall helper is a different, one-caption protocol.
@@ -39,7 +62,22 @@ Confirmation thresholds are preregistered and the final benchmarks are unopened:
 
 Canonical ids are `coco:{cocoid}` and `flickr30k:{filename}`. The clean training list is Karpathy train plus restval (113,287 images), disjoint from Karpathy val and test. Call it a Karpathy-derived, benchmark-disjoint training set. `manifests/` holds the id lists, the overlap report, and `licenses.md`.
 
-## Setup
+## Synthetic CPU smoke test
+
+The following tests exercise the query-conditioned predictor with synthetic
+inputs; they do not download checkpoints or establish benchmark performance.
+The direct smoke-test dependencies are pinned for Python 3.10; transitive
+dependencies and the complete research environment are not locked.
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-smoke.txt
+OMP_NUM_THREADS=1 python -m pytest tests/test_conditional_model.py -q
+```
+
+## Full research setup
 
 ```bash
 pip install -r requirements.txt
@@ -47,6 +85,8 @@ python -m pytest tests -q
 ```
 
 Python 3.9 or newer. COCO images are not part of this repository. Tests that need the official train2017 image folder skip when it is absent. EmbeddingGemma and Qwen weight checks skip when those checkpoints are not cached; a skip means that integration was not verified.
+The full dependency set and benchmark runs have not been verified from a fresh
+checkout as part of the CPU smoke test.
 
 Train the original stack with `experiments/exp_jepa_training.py` and a config under `configs/`. The conditional screen entry point is `src.conditional.execute.run_target_screen_adapter`. It does not launch the 6 / 6 / 9 / 6 research runs on import.
 
@@ -62,3 +102,11 @@ experiments/                     training and evaluation scripts for the origina
 configs/                         YAML for the original stack
 final_results.csv                recorded rows and not-launched stages
 ```
+
+## Citation and license
+
+Repository citation metadata is in [`CITATION.cff`](CITATION.cff). Please also
+credit the original [VL-JEPA paper](https://arxiv.org/abs/2512.10942). A
+repository-wide license has not yet been established; the third-party dataset
+and model terms described in [`manifests/licenses.md`](manifests/licenses.md)
+continue to apply.

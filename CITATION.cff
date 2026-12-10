@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this independent research code, please cite this repository and the original VL-JEPA paper."
+type: software
+title: "Independent Vision-Language Predictive Representation Research"
+authors:
+  - family-names: Dos Santos
+    given-names: Arnon Bruno Ventrilho
+repository-code: "https://github.com/arnonbruno/vl-jepa"
+references:
+  - type: article
+    title: "VL-JEPA: Joint Embedding Predictive Architecture for Vision-language"
+    authors:
+      - family-names: Chen
+        given-names: Delong
+      - family-names: Shukor
+        given-names: Mustafa
+      - family-names: Moutakanni
+        given-names: Theo
+      - family-names: Chung
+        given-names: Willy
+      - family-names: Yu
+        given-names: Jade
+      - family-names: Kasarla
+        given-names: Tejaswi
+      - family-names: Bang
+        given-names: Yejin
+      - family-names: Bolourchi
+        given-names: Allen
+      - family-names: LeCun
+        given-names: Yann
+      - family-names: Fung
+        given-names: Pascale
+    year: 2026
+    url: "https://arxiv.org/abs/2512.10942"
