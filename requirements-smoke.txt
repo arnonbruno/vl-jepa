@@ -1,0 +1,4 @@
+# Direct dependencies for the synthetic conditional-predictor tests.
+torch==2.14.0+cpu
+numpy==1.26.4
+pytest==8.4.2
