@@ -1,6 +1,7 @@
 name: Synthetic conditional-predictor smoke tests
 on:
   push:
+    branches: [master]
   pull_request:
 
 jobs:
